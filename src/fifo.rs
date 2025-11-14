@@ -1,4 +1,5 @@
 use alloc::sync::Arc;
+use core::ptr::NonNull;
 
 use linked_list_r4l::{def_node, List};
 
@@ -47,7 +48,7 @@ impl<T> BaseScheduler for FifoScheduler<T> {
     }
 
     fn remove_task(&mut self, task: &Self::SchedItem) -> Option<Self::SchedItem> {
-        unsafe { self.ready_queue.remove(task) }
+        unsafe { self.ready_queue.remove(NonNull::from(task)) }
     }
 
     fn pick_next_task(&mut self) -> Option<Self::SchedItem> {
